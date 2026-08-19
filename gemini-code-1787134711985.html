@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ms Lê Hằng English - IELTS Reading Mock Test</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-pink: #ff80ab;
+      --primary-purple: #8854c0;
+      --accent-teal: #00C9A7;
+      --accent-yellow: #FDCB6E;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --correct-color: #00D26A;
+      --wrong-color: #FF4757;
+      --highlight-bg: #d1c4e9;
+      --highlight-color: #ffffff;
+      --text-dark: #2d3436;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden; /* Khóa cuộn trang chính để tạo 2 cột cuộn độc lập */
+    }
+
+    body {
+      background: linear-gradient(-45deg, #ff80ab, #8854c0, #00C9A7, #FDCB6E, #ffcdd2, #e1bee7);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      color: var(--text-dark);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><text x="10" y="30" font-size="22">🎭</text><text x="70" y="35" font-size="20">🥗</text><text x="20" y="85" font-size="20">💧</text><text x="80" y="90" font-size="22">📸</text><text x="50" y="60" font-size="18">🌟</text></svg>');
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid #f8bbd0;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--primary-purple);
+      line-height: 1.2;
+    }
+
+    .brand-title h2 {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #e91e63;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .timer-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      padding: 4px 14px;
+      border-radius: 25px;
+      box-shadow: 0 3px 0 #e0e0e0;
+      border: 2px solid #f0f0f0;
+    }
+
+    .timer-display {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: #d81b60;
+      min-width: 60px;
+      text-align: center;
+    }
+
+    .btn-timer {
+      background: var(--primary-pink);
+      color: white;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #d81b60;
+      transition: all 0.2s ease;
+      font-size: 0.8rem;
+    }
+
+    .btn-timer:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 #d81b60;
+    }
+
+    .progress-bar-wrapper {
+      width: 100%;
+      background: #e0e0e0;
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-yellow), var(--correct-color));
+      border-radius: 4px;
+      transition: width 0.4s ease;
+    }
+
+    .tab-bar {
+      display: flex;
+      background: rgba(255,255,255,0.7);
+      padding: 6px 20px 0;
+      gap: 8px;
+      z-index: 9;
+      flex-shrink: 0;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      background: #fff;
+      border: 2px solid #f8bbd0;
+      border-bottom: none;
+      border-radius: 12px 12px 0 0;
+      font-weight: 800;
+      color: #666;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--primary-purple);
+      color: white;
+      border-color: var(--primary-purple);
+      transform: translateY(-2px);
+    }
+
+    /* BỐ CỤC CHÍNH HAI CỘT CUỘN ĐỘC LẬP */
+    .main-container {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      gap: 15px;
+      padding: 10px 15px 15px;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .split-pane {
+      flex: 1;
+      height: 100%;
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      border: 3px solid #fff;
+      overflow-y: scroll; /* THANH TRƯỢT DỌC ĐỘC LẬP TỪNG PHẦN */
+      padding: 20px;
+      scroll-behavior: smooth;
+    }
+
+    .split-pane::-webkit-scrollbar {
+      width: 10px;
+    }
+    .split-pane::-webkit-scrollbar-track {
+      background: rgba(0,0,0,0.05);
+      border-radius: 10px;
+    }
+    .split-pane::-webkit-scrollbar-thumb {
+      background: var(--primary-pink);
+      border-radius: 10px;
+      border: 2px solid #fff;
+    }
+    .split-pane::-webkit-scrollbar-thumb:hover {
+      background: var(--primary-purple);
+    }
+
+    .passage-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--primary-purple);
+      margin-bottom: 12px;
+      text-align: center;
+      border-bottom: 2px dashed #f8bbd0;
+      padding-bottom: 8px;
+    }
+
+    .paragraph-block {
+      margin-bottom: 16px;
+      background: #fff;
+      padding: 14px;
+      border-radius: 15px;
+      border: 2px solid #f3e5f5;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.02);
+      line-height: 1.7;
+      font-size: 0.98rem;
+    }
+
+    .trans-toggle-btn {
+      margin-top: 8px;
+      background: #f3e5f5;
+      color: #6a1b9a;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+
+    .trans-toggle-btn:hover {
+      background: #e1bee7;
+    }
+
+    .translation-text {
+      display: none;
+      margin-top: 8px;
+      padding: 10px;
+      background: #fce4ec;
+      border-left: 4px solid var(--primary-pink);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #4a148c;
+      line-height: 1.6;
+    }
+
+    .sentence-target {
+      background-color: #fff59d !important;
+      border-radius: 4px;
+      padding: 2px 4px;
+      box-shadow: 0 0 10px #fbc02d;
+      animation: pulseHighlight 2s infinite;
+    }
+
+    @keyframes pulseHighlight {
+      0% { background-color: #fff59d; }
+      50% { background-color: #ffe082; }
+      100% { background-color: #fff59d; }
+    }
+
+    ::selection {
+      background-color: #d1c4e9;
+      color: #ffffff;
+    }
+
+    .custom-highlight {
+      background-color: #d1c4e9 !important;
+      color: #ffffff !important;
+      font-weight: bold;
+      border-radius: 4px;
+      padding: 1px 3px;
+    }
+
+    /* CSS Visual Signs Drawing */
+    .sign-card-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border-radius: 15px;
+      padding: 15px;
+      margin: 15px 0;
+      border: 2px dashed #ce93d8;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+
+    .sign-circle-red {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 8px solid #d63031;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: #fff;
+    }
+
+    .sign-circle-red::before {
+      content: "";
+      position: absolute;
+      width: 80px;
+      height: 8px;
+      background: #d63031;
+      transform: rotate(-45deg);
+    }
+
+    .water-sign-box {
+      background: #0288d1;
+      color: white;
+      border-radius: 12px;
+      padding: 12px 18px;
+      text-align: center;
+      font-weight: 800;
+      box-shadow: 0 4px 0 #01579b;
+      max-width: 220px;
+      width: 100%;
+    }
+
+    .volunteer-sign-box {
+      background: #2e7d32;
+      color: white;
+      border-radius: 12px;
+      padding: 12px 18px;
+      text-align: center;
+      font-weight: 800;
+      box-shadow: 0 4px 0 #1b5e20;
+      max-width: 220px;
+      width: 100%;
+    }
+
+    .camera-sign-box {
+      border: 3px solid #2d3436;
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+      text-align: center;
+      max-width: 200px;
+      width: 100%;
+      box-shadow: 0 4px 0 #2d3436;
+    }
+
+    .glossary-section {
+      margin-top: 25px;
+      background: #fff;
+      border-radius: 15px;
+      padding: 15px;
+      border: 2px solid #e1bee7;
+    }
+
+    .glossary-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary-purple);
+      margin-bottom: 12px;
+    }
+
+    .glossary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .glossary-table th, .glossary-table td {
+      border: 1px solid #f8bbd0;
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    .glossary-table th {
+      background: #f8bbd0;
+      color: #8854c0;
+      font-weight: 800;
+    }
+
+    .glossary-table tr:nth-child(even) {
+      background: #fcf4f8;
+    }
+
+    .question-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 20px;
+      border: 3px solid #f0f0f0;
+      box-shadow: 0 5px 0 #e0e0e0;
+      transition: transform 0.2s;
+    }
+
+    .question-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .question-number {
+      font-weight: 900;
+      color: var(--primary-purple);
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    .mcq-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mcq-btn {
+      background: #f8f9fa;
+      border: 2px solid #e9ecef;
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #dee2e6;
+      transition: all 0.15s ease;
+      color: #495057;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mcq-btn:hover {
+      background: #fce4ec;
+      border-color: var(--primary-pink);
+      transform: scale(1.01);
+    }
+
+    .mcq-btn.correct {
+      background: var(--correct-color) !important;
+      color: white !important;
+      border-color: #00b853 !important;
+      box-shadow: 0 4px 0 #009624 !important;
+    }
+
+    .mcq-btn.wrong {
+      background: var(--wrong-color) !important;
+      color: white !important;
+      border-color: #d63031 !important;
+      box-shadow: 0 4px 0 #c0392b !important;
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .explanation-box {
+      display: none;
+      margin-top: 15px;
+      background: #f3e5f5;
+      border-radius: 14px;
+      padding: 14px;
+      border-left: 5px solid var(--primary-purple);
+      font-size: 0.9rem;
+      animation: fadeIn 0.3s ease;
+      line-height: 1.6;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .exp-step-title {
+      font-weight: 800;
+      color: var(--primary-purple);
+      margin-top: 8px;
+    }
+
+    .btn-locate {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff;
+      color: #6a1b9a;
+      border: 2px solid #ab47bc;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 2px 0 #ab47bc;
+      transition: all 0.2s;
+    }
+
+    .btn-locate:hover {
+      background: #ab47bc;
+      color: white;
+    }
+
+    .action-bar {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .btn-submit-test {
+      background: linear-gradient(45deg, #FF4081, #7C4DFF);
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 900;
+      padding: 12px 35px;
+      border: none;
+      border-radius: 30px;
+      box-shadow: 0 5px 0 #c2185b;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn-submit-test:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #c2185b;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 25px;
+      padding: 30px;
+      width: 90%;
+      max-width: 450px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      border: 4px solid var(--primary-pink);
+      animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popUp {
+      from { transform: scale(0.6); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-score {
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--primary-purple);
+      margin: 12px 0;
+    }
+
+    .modal-badge {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #e91e63;
+      margin-bottom: 15px;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Header Bar -->
+  <header>
+    <div class="brand-title">
+      <h1>Ms Lê Hằng English</h1>
+      <h2>IELTS READING MOCK TEST</h2>
+    </div>
+
+    <div class="timer-container">
+      <span style="font-size: 1.1rem;">⏱️</span>
+      <div id="timerDisplay" class="timer-display">20:00</div>
+      <button id="btnTimerControl" class="btn-timer" onclick="toggleTimer()">BẮT ĐẦU TÍNH GIỜ LÀM BÀI</button>
+    </div>
+  </header>
+
+  <!-- Progress Bar -->
+  <div style="padding: 0 20px; background: rgba(255,255,255,0.85);">
+    <div class="progress-bar-wrapper">
+      <div id="progressBarFill" class="progress-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- Passage Tabs -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(1)">Bài 1: Water Puppetry in Vietnam (Q47-Q51)</button>
+    <button class="tab-btn" onclick="switchTab(2)">Bài 2: Healthy Eating Habits for Students (Q52-Q56)</button>
+    <button class="tab-btn" onclick="switchTab(3)">Bài 3: Visual Signs & Notices (Q57-Q60)</button>
+  </div>
+
+  <div class="main-container">
+
+    <!-- LEFT PANE: READING PASSAGES & VISUAL NOTICES (Cuộn riêng bên trái) -->
+    <div class="split-pane" id="passagePane">
+      
+      <!-- TAB 1 CONTENT: WATER PUPPETRY LETTER -->
+      <div id="passage1" class="passage-content">
+        <h2 class="passage-title">LETTER TO SUE: WATER PUPPETRY IN VIET NAM</h2>
+        
+        <div class="paragraph-block">
+          <p><strong>Dear Sue,</strong></p>
+          <p style="margin-top:8px;">
+            <span id="p1-s1" class="sentence">(47) ______ are things with you?</span> 
+            <span id="p1-s2" class="sentence">I (48) ______ in Viet Nam three days ago, and everything is perfect.</span> 
+            <span id="p1-s3" class="sentence">Yesterday I went to see a puppet show at a theatre in the centre of Ha Noi.</span> 
+            <span id="p1-s4" class="sentence">The show was fantastic!</span> 
+            <span id="p1-s5" class="sentence">The artists (49) ______ the show in a pool.</span> 
+            <span id="p1-s6" class="sentence">They stood behind a screen. They used strings under the water to control the puppets and make them move on the water!</span> 
+            <span id="p1-s7" class="sentence">The show was about rice farming and a festival in a village.</span> 
+            <span id="p1-s8" class="sentence">People say that these shows are normally about (50) ______ life in the countryside of Viet Nam.</span> 
+            <span id="p1-s9" class="sentence">Water puppetry is a special traditional art form. People love it, and most tourists coming to Viet Nam love to see it.</span> 
+            <span id="p1-s10" class="sentence">I wish you (51) ______ here with me.</span> 
+            <span id="p1-s11" class="sentence">See you next week.</span>
+          </p>
+          <p style="margin-top:8px;"><strong>Love,</strong></p>
+
+          <button class="trans-toggle-btn" onclick="toggleTranslation('trans1')">🌟 Mở dịch đoạn này</button>
+          <div id="trans1" class="translation-text">
+            Sue thân mến, Dạo này mọi chuyện của cậu thế nào rồi? Tớ đã đến Việt Nam cách đây ba ngày, và mọi thứ đều hoàn hảo. Hôm qua tớ đã đi xem một buổi biểu diễn múa rối tại một nhà hát ở trung tâm Hà Nội. Buổi biểu diễn thật tuyệt vời! Các nghệ sĩ đã biểu diễn vở kịch trong một hồ nước. Họ đứng sau một bức màn che. Họ sử dụng các sợi dây dưới nước để điều khiển các con rối và làm cho chúng di chuyển trên mặt nước! Vở diễn kể về nghề trồng lúa nước và một lễ hội ở làng quê. Mọi người nói rằng những buổi biểu diễn này thường kể về đời sống thường ngày ở vùng nông thôn Việt Nam. Múa rối nước là một loại hình nghệ thuật truyền thống đặc sắc. Mọi người đều yêu thích nó, và hầu hết khách du lịch đến Việt Nam đều thích đi xem. Tớ ước gì cậu đang ở đây cùng với tớ. Hẹn gặp lại cậu vào tuần tới nhé. Thân ái,
+          </div>
+        </div>
+
+        <!-- Glossary Bài 1 -->
+        <div class="glossary-section">
+          <div class="glossary-title">📖 Vocabulary Bank - Bài 1 (Water Puppetry)</div>
+          <table class="glossary-table">
+            <thead>
+              <tr><th>Word</th><th>POS</th><th>Vietnamese Meaning</th><th>Synonym / Context</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Puppet show</td><td>(n phr)</td><td>Buổi diễn múa rối</td><td>Marionette performance</td></tr>
+              <tr><td>Artists</td><td>(n)</td><td>Nghệ sĩ biểu diễn</td><td>Performers, puppeteers</td></tr>
+              <tr><td>Screen</td><td>(n)</td><td>Màn che, tấm rèm</td><td>Curtain, shield, backdrop</td></tr>
+              <tr><td>Strings</td><td>(n)</td><td>Dây dù, dây kéo rối</td><td>Cords, threads, wires</td></tr>
+              <tr><td>Rice farming</td><td>(n phr)</td><td>Nghề trồng lúa nước</td><td>Paddy cultivation</td></tr>
+              <tr><td>Everyday</td><td>(adj)</td><td>Hàng ngày, thường nhật</td><td>Daily, routine, ordinary</td></tr>
+              <tr><td>Water puppetry</td><td>(n phr)</td><td>Nghệ thuật múa rối nước</td><td>Traditional water puppet art</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2 CONTENT: HEALTHY EATING HABITS -->
+      <div id="passage2" class="passage-content" style="display:none;">
+        <h2 class="passage-title">READING PASSAGE: HEALTHY EATING HABITS FOR STUDENTS</h2>
+        
+        <div class="paragraph-block">
+          <p>
+            <span id="p2-s1" class="sentence">Having healthy eating habits is very important for students, especially teenagers, because their bodies are still growing.</span> 
+            <span id="p2-s2" class="sentence">When we choose the right food, we give our body the energy it needs to study, play sports, and stay active during the day.</span> 
+            <span id="p2-s3" class="sentence">Different types of food help us in different ways.</span> 
+            <span id="p2-s4" class="sentence">Fruits and vegetables give us vitamins that protect us from sickness.</span> 
+            <span id="p2-s5" class="sentence">Foods like meat, fish, beans, and eggs provide protein that helps build strong muscles.</span>
+          </p>
+          <p style="margin-top:10px;">
+            <span id="p2-s6" class="sentence">Nowadays, many students like eating fast food because it is tasty and convenient.</span> 
+            <span id="p2-s7" class="sentence">However, fast food usually contains too much oil, salt, and sugar.</span> 
+            <span id="p2-s8" class="sentence">Eating it too often can cause weight gain, tiredness, and even health problems when we get older.</span> 
+            <span id="p2-s9" class="sentence">That's why doctors always remind teenagers to eat fast food only sometimes, not every day.</span> 
+            <span id="p2-s10" class="sentence">In addition to food, drinking enough water is also important.</span> 
+            <span id="p2-s11" class="sentence">Water helps the body work properly, keeps our skin healthy, and helps us stay awake at school.</span> 
+            <span id="p2-s12" class="sentence">Students should drink six to eight glasses of water a day, and even more when they play sports or when the weather is hot.</span>
+          </p>
+          <p style="margin-top:10px;">
+            <span id="p2-s13" class="sentence">To maintain good health, students should try to eat three balanced meals a day.</span> 
+            <span id="p2-s14" class="sentence">A balanced meal includes carbohydrates, protein, vegetables, and some fruit for dessert.</span> 
+            <span id="p2-s15" class="sentence">Eating slowly, not skipping breakfast, and choosing fresh food instead of processed snacks are also good habits.</span> 
+            <span id="p2-s16" class="sentence">When students take care of their diet, they will feel more energetic, study better, and enjoy a healthier lifestyle.</span>
+          </p>
+          <button class="trans-toggle-btn" onclick="toggleTranslation('trans2')">🌟 Mở dịch đoạn này</button>
+          <div id="trans2" class="translation-text">
+            Có thói quen ăn uống lành mạnh là điều vô cùng quan trọng đối với học sinh, đặc biệt là thanh thiếu niên, bởi vì cơ thể của các em vẫn đang trong giai đoạn phát triển. Khi chúng ta chọn đúng thực phẩm, chúng ta cung cấp cho cơ thể năng lượng cần thiết để học tập, chơi thể thao và duy trì sự năng động suốt cả ngày. Các loại thực phẩm khác nhau giúp ích cho chúng ta theo những cách khác nhau. Trái cây và rau xanh cung cấp cho chúng ta các vitamin bảo vệ cơ thể khỏi bệnh tật. Các loại thực phẩm như thịt, cá, đậu và trứng cung cấp protein giúp xây dựng cơ bắp săn chắc.
+            Ngày nay, nhiều học sinh thích ăn thức ăn nhanh vì nó ngon miệng và tiện lợi. Tuy nhiên, thức ăn nhanh thường chứa quá nhiều dầu mỡ, muối và đường. Ăn quá thường xuyên có thể gây tăng cân, mệt mỏi và thậm chí là các vấn đề sức khỏe khi chúng ta lớn tuổi hơn. Đó là lý do tại sao các bác sĩ luôn nhắc nhở thanh thiếu niên chỉ nên ăn thức ăn nhanh thỉnh thoảng, không nên ăn mỗi ngày. Bên cạnh thức ăn, việc uống đủ nước cũng rất quan trọng. Nước giúp cơ thể hoạt động tốt, giữ cho làn da khỏe mạnh và giúp chúng ta tỉnh táo khi ở trường. Học sinh nên uống từ 6 đến 8 ly nước mỗi ngày, và nhiều hơn nữa khi chơi thể thao hoặc khi thời tiết nắng nóng.
+            Để duy trì sức khỏe tốt, học sinh nên cố gắng ăn ba bữa ăn cân bằng mỗi ngày. Một bữa ăn cân bằng bao gồm tinh bột (carbohydrates), chất đạm (protein), rau củ và một ít trái cây để tráng miệng. Ăn chậm, không bỏ bữa sáng và chọn thực phẩm tươi sống thay vì đồ ăn vặt chế biến sẵn cũng là những thói quen tốt. Khi học sinh chăm sóc tốt cho chế độ ăn uống của mình, các em sẽ cảm thấy tràn đầy năng lượng hơn, học tập tốt hơn và tận hưởng một lối sống lành mạnh hơn.
+          </div>
+        </div>
+
+        <!-- Glossary Bài 2 -->
+        <div class="glossary-section">
+          <div class="glossary-title">📖 Vocabulary Bank - Bài 2 (Healthy Eating Habits)</div>
+          <table class="glossary-table">
+            <thead>
+              <tr><th>Word</th><th>POS</th><th>Vietnamese Meaning</th><th>Synonym / Context</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Habits</td><td>(n)</td><td>Thói quen, nền nếp</td><td>Routines, practices</td></tr>
+              <tr><td>Convenient</td><td>(adj)</td><td>Tiện lợi, thuận tiện</td><td>Handy, easy, accessible</td></tr>
+              <tr><td>Weight gain</td><td>(n phr)</td><td>Sự tăng cân</td><td>Putting on weight</td></tr>
+              <tr><td>Stay alert</td><td>(v phr)</td><td>Tỉnh táo, tập trung</td><td>Stay awake, attentive</td></tr>
+              <tr><td>Balanced meal</td><td>(n phr)</td><td>Bữa ăn cân bằng dinh dưỡng</td><td>Nutritious, well-rounded meal</td></tr>
+              <tr><td>Carbohydrates</td><td>(n)</td><td>Chất tinh bột, đường bột</td><td>Carbs, grains, starches</td></tr>
+              <tr><td>Processed snacks</td><td>(n phr)</td><td>Đồ ăn vặt chế biến sẵn</td><td>Junk food, packaged snacks</td></tr>
+              <tr><td>Skip breakfast</td><td>(v phr)</td><td>Bỏ bữa ăn sáng</td><td>Miss breakfast, omit meal</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3 CONTENT: VISUAL SIGNS & NOTICES -->
+      <div id="passage3" class="passage-content" style="display:none;">
+        <h2 class="passage-title">SECTION III: VISUAL SIGNS AND NOTICES</h2>
+        
+        <!-- Sign 57: No Food and Drink -->
+        <div class="sign-card-wrapper">
+          <div class="sign-circle-red"><span style="font-size:2rem;">🍔🥤</span></div>
+          <p style="margin-top:8px; font-weight:800; color:#555;">Notice 57: No Food / Drink Prohibition Sign</p>
+        </div>
+
+        <!-- Sign 58: Conserve Water -->
+        <div class="sign-card-wrapper">
+          <div class="water-sign-box">
+            <span style="font-size:2.2rem;">💧</span><br>
+            <strong style="font-size:0.95rem; line-height:1.3; display:block; margin-top:5px;">HELP US<br>CONSERVE WATER<br><small style="font-size:0.75rem; color:#b3e5fc;">AVOID EXCESSIVE USE</small></strong>
+          </div>
+          <p style="margin-top:8px; font-weight:800; color:#555;">Notice 58: Water Conservation Notice</p>
+        </div>
+
+        <!-- Sign 59: Volunteer Check-in Point -->
+        <div class="sign-card-wrapper">
+          <div class="volunteer-sign-box">
+            <span style="font-size:2.2rem;">🤝💚</span><br>
+            <strong style="font-size:0.95rem; line-height:1.3; display:block; margin-top:5px;">VOLUNTEER<br>CHECK-IN<br>POINT</strong>
+          </div>
+          <p style="margin-top:8px; font-weight:800; color:#555;">Notice 59: Volunteer Check-In Station Sign</p>
+        </div>
+
+        <!-- Sign 60: No Flash Photography -->
+        <div class="sign-card-wrapper">
+          <div class="camera-sign-box">
+            <div class="sign-circle-red" style="width:70px; height:70px; margin:0 auto;"><span style="font-size:1.4rem;">📸⚡</span></div>
+            <strong style="color:#d63031; font-size:0.95rem; display:block; margin-top:6px;">NO FLASH PHOTOGRAPHY</strong>
+          </div>
+          <p style="margin-top:8px; font-weight:800; color:#555;">Notice 60: Camera Flash Restriction Sign</p>
+        </div>
+
+        <!-- Glossary Bài 3 -->
+        <div class="glossary-section">
+          <div class="glossary-title">📖 Vocabulary Bank - Bài 3 (Signs & Notices)</div>
+          <table class="glossary-table">
+            <thead>
+              <tr><th>Word</th><th>POS</th><th>Vietnamese Meaning</th><th>Synonym / Context</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Mustn't</td><td>(v)</td><td>Không được phép (cấm đoán)</td><td>Prohibited, forbidden</td></tr>
+              <tr><td>Conserve</td><td>(v)</td><td>Tiết kiệm, bảo tồn</td><td>Save, preserve, protect</td></tr>
+              <tr><td>Excessive</td><td>(adj)</td><td>Quá mức, dư thừa</td><td>Too much, immoderate</td></tr>
+              <tr><td>Check-in point</td><td>(n phr)</td><td>Điểm báo danh, điểm đăng ký</td><td>Registration desk/station</td></tr>
+              <tr><td>Flash</td><td>(n)</td><td>Đèn flash máy ảnh</td><td>Strobe light, camera burst</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT PANE: INTERACTIVE EXERCISES (Cuộn riêng bên phải) -->
+    <div class="split-pane" id="exercisePane">
+      
+      <!-- CÂU HỎI BÀI 1 (TAB 1) -->
+      <div id="exerciseTab1" class="exercise-tab-content">
+        <h3 style="color:var(--primary-purple); margin-bottom:15px;">LETTER TO SUE (QUESTIONS 47 - 51)</h3>
+
+        <!-- Q47 -->
+        <div class="question-card" id="qcard-47">
+          <div class="question-number">Question 47 (Letter Greeting)</div>
+          <div class="question-text">(47) _______ are things with you?</div>
+          <div class="mcq-options" id="opts-47" data-correct="A">
+            <button class="mcq-btn" onclick="checkMCQ('47', 'A', 'A')">A. How</button>
+            <button class="mcq-btn" onclick="checkMCQ('47', 'B', 'A')">B. What</button>
+            <button class="mcq-btn" onclick="checkMCQ('47', 'C', 'A')">C. When</button>
+            <button class="mcq-btn" onclick="checkMCQ('47', 'D', 'A')">D. Why</button>
+          </div>
+          <div class="explanation-box" id="exp-47">
+            <div class="exp-step-title">1. Phân tích 4 từ để hỏi:</div>
+            <p>A. How: Như thế nào (cụm: How are things with you? = Dạo này mọi chuyện thế nào?).</p>
+            <p>B. What: Cái gì.</p>
+            <p>C. When: Khi nào.</p>
+            <p>D. Why: Tại sao.</p>
+            <div class="exp-step-title">2. Dịch nghĩa câu hỏi:</div>
+            <p>"Dạo này mọi việc của cậu như thế nào rồi?"</p>
+            <div class="exp-step-title">3. Tại sao chọn A?</div>
+            <p>Mẫu câu chào hỏi thăm tình hình sức khỏe/cuộc sống quen thuộc mở đầu thư: `How are things with you?` -> Chọn `How` -> A.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>What (nếu dùng phải là What's up with you?), When và Why không tạo thành câu hỏi thăm sức khỏe/tình hình.</p>
+            <button class="btn-locate" onclick="locateEvidence('p1-s1')">🖱️ Vị trí dẫn chứng</button>
+          </div>
+        </div>
+
+        <!-- Q48 -->
+        <div class="question-card" id="qcard-48">
+          <div class="question-number">Question 48</div>
+          <div class="question-text">I (48) _______ in Viet Nam three days ago...</div>
+          <div class="mcq-options" id="opts-48" data-correct="B">
+            <button class="mcq-btn" onclick="checkMCQ('48', 'A', 'B')">A. arrive</button>
+            <button class="mcq-btn" onclick="checkMCQ('48', 'B', 'B')">B. arrived</button>
+            <button class="mcq-btn" onclick="checkMCQ('48', 'C', 'B')">C. arrives</button>
+            <button class="mcq-btn" onclick="checkMCQ('48', 'D', 'B')">D. arriving</button>
+          </div>
+          <div class="explanation-box" id="exp-48">
+            <div class="exp-step-title">1. Phân tích 4 thì/dạng động từ:</div>
+            <p>A. arrive (hiện tại đơn số nhiều), B. arrived (quá khứ đơn), C. arrives (hiện tại đơn số ít), D. arriving (dạng V-ing).</p>
+            <div class="exp-step-title">2. Dịch nghĩa câu:</div>
+            <p>"Tớ đã đến Việt Nam cách đây ba ngày..."</p>
+            <div class="exp-step-title">3. Tại sao chọn B?</div>
+            <p>Trong câu có trạng từ thời gian quá khứ rõ ràng "three days ago" (cách đây 3 ngày), bắt buộc chia động từ ở thì Quá khứ đơn: `arrived` -> Chọn B.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>A, C là thì hiện tại. D là dạng V-ing chưa có trợ động từ tobe.</p>
+            <button class="btn-locate" onclick="locateEvidence('p1-s2')">🖱️ Vị trí dẫn chứng</button>
+          </div>
+        </div>
+
+        <!-- Q49 -->
+        <div class="question-card" id="qcard-49">
+          <div class="question-number">Question 49</div>
+          <div class="question-text">The artists (49) _______ the show in a pool.</div>
+          <div class="mcq-options" id="opts-49" data-correct="D">
+            <button class="mcq-btn" onclick="checkMCQ('49', 'A', 'D')">A. perform</button>
+            <button class="mcq-btn" onclick="checkMCQ('49', 'B', 'D')">B. to perform</button>
+            <button class="mcq-btn" onclick="checkMCQ('49', 'C', 'D')">C. performing</button>
+            <button class="mcq-btn" onclick="checkMCQ('49', 'D', 'D')">D. performed</button>
+          </div>
+          <div class="explanation-box" id="exp-49">
+            <div class="exp-step-title">1. Phân tích thì của đoạn văn:</div>
+            <p>Đoạn văn đang kể lại trải nghiệm ngày hôm qua ("Yesterday I went to see a puppet show... The show was fantastic! They stood... They used...").</p>
+            <div class="exp-step-title">2. Dịch nghĩa câu:</div>
+            <p>"Các nghệ sĩ đã biểu diễn vở kịch trong một hồ nước."</p>
+            <div class="exp-step-title">3. Tại sao chọn D?</div>
+            <p>Động từ chính của câu kể sự việc đã xảy ra hôm qua cần chia ở thì Quá khứ đơn: `performed` -> Chọn D.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>A là hiện tại. B và C không phải là động từ vị ngữ chia thì cho chủ ngữ "The artists".</p>
+            <button class="btn-locate" onclick="locateEvidence('p1-s5')">🖱️ Vị trí dẫn chứng</button>
+          </div>
+        </div>
+
+        <!-- Q50 -->
+        <div class="question-card" id="qcard-50">
+          <div class="question-number">Question 50</div>
+          <div class="question-text">...normally about (50) _______ life in the countryside of Viet Nam.</div>
+          <div class="mcq-options" id="opts-50" data-correct="A">
+            <button class="mcq-btn" onclick="checkMCQ('50', 'A', 'A')">A. everyday</button>
+            <button class="mcq-btn" onclick="checkMCQ('50', 'B', 'A')">B. every day</button>
+            <button class="mcq-btn" onclick="checkMCQ('50', 'C', 'A')">C. everydays</button>
+            <button class="mcq-btn" onclick="checkMCQ('50', 'D', 'A')">D. every days</button>
+          </div>
+          <div class="explanation-box" id="exp-50">
+            <div class="exp-step-title">1. Phân biệt từ loại:</div>
+            <p>A. everyday (adj - viết liền): tính từ mang nghĩa "thường nhật, hàng ngày", đứng trước danh từ để bổ nghĩa.</p>
+            <p>B. every day (adv - viết rời): trạng từ chỉ tần suất (làm gì mỗi ngày), thường đứng cuối câu.</p>
+            <p>C, D: sai chính tả ngữ pháp.</p>
+            <div class="exp-step-title">2. Dịch nghĩa câu:</div>
+            <p>"...thường kể về đời sống thường nhật ở vùng nông thôn Việt Nam."</p>
+            <div class="exp-step-title">3. Tại sao chọn A?</div>
+            <p>Vị trí đứng liền trước danh từ "life" cần một TÍNH TỪ: `everyday life` (cuộc sống hàng ngày) -> Chọn `everyday` (viết liền) -> A.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>Every day (viết rời) là trạng từ không đứng trực tiếp bổ nghĩa danh từ. C và D không tồn tại.</p>
+            <button class="btn-locate" onclick="locateEvidence('p1-s8')">🖱️ Vị trí dẫn chứng</button>
+          </div>
+        </div>
+
+        <!-- Q51 -->
+        <div class="question-card" id="qcard-51">
+          <div class="question-number">Question 51</div>
+          <div class="question-text">I wish you (51) _______ here with me.</div>
+          <div class="mcq-options" id="opts-51" data-correct="D">
+            <button class="mcq-btn" onclick="checkMCQ('51', 'A', 'D')">A. are</button>
+            <button class="mcq-btn" onclick="checkMCQ('51', 'B', 'D')">B. is</button>
+            <button class="mcq-btn" onclick="checkMCQ('51', 'C', 'D')">C. was</button>
+            <button class="mcq-btn" onclick="checkMCQ('51', 'D', 'D')">D. were</button>
+          </div>
+          <div class="explanation-box" id="exp-51">
+            <div class="exp-step-title">1. Phân tích cấu trúc câu ước:</div>
+            <p>Cấu trúc câu ước trái với hiện tại: `S + wish(es) + S + V(past subjunctive / were)`.</p>
+            <div class="exp-step-title">2. Dịch nghĩa câu:</div>
+            <p>"Tớ ước gì cậu đang ở đây cùng với tớ."</p>
+            <div class="exp-step-title">3. Tại sao chọn D?</div>
+            <p>Trong câu ước ở hiện tại, động từ tobe lùi về quá khứ và chia `were` cho tất cả các ngôi (hoặc ngôi you) -> `wish you were here` -> Chọn D.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>A và B chưa lùi thì. C dùng was không chuẩn ngữ pháp câu giả định/ngôi you.</p>
+            <button class="btn-locate" onclick="locateEvidence('p1-s10')">🖱️ Vị trí dẫn chứng</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CÂU HỎI BÀI 2 (TAB 2) -->
+      <div id="exerciseTab2" class="exercise-tab-content" style="display:none;">
+        <h3 style="color:var(--primary-purple); margin-bottom:15px;">HEALTHY EATING HABITS (QUESTIONS 52 - 56)</h3>
+
+        <!-- Q52 -->
+        <div class="question-card" id="qcard-52">
+          <div class="question-number">Question 52</div>
+          <div class="question-text">Why are healthy eating habits important for teenagers?</div>
+          <div class="mcq-options" id="opts-52" data-correct="A">
+            <button class="mcq-btn" onclick="checkMCQ('52', 'A', 'A')">A. Their bodies are still growing and need energy and nutrients.</button>
+            <button class="mcq-btn" onclick="checkMCQ('52', 'B', 'A')">B. They need more food than adults to be happy.</button>
+            <button class="mcq-btn" onclick="checkMCQ('52', 'C', 'A')">C. Healthy food tastes better than fast food.</button>
+            <button class="mcq-btn" onclick="checkMCQ('52', 'D', 'A')">D. It helps them grow taller overnight.</button>
+          </div>
+          <div class="explanation-box" id="exp-52">
+            <div class="exp-step-title">1. Phân tích 4 đáp án:</div>
+            <p>A. Cơ thể các em vẫn đang phát triển và cần năng lượng cũng như dưỡng chất.</p>
+            <p>B. Các em cần nhiều thức ăn hơn người lớn để vui vẻ.</p>
+            <p>C. Thức ăn lành mạnh ngon hơn thức ăn nhanh.</p>
+            <p>D. Giúp các em cao lớn hơn chỉ sau một đêm.</p>
+            <div class="exp-step-title">2. Dịch nghĩa câu hỏi:</div>
+            <p>"Tại sao thói quen ăn uống lành mạnh lại quan trọng đối với thanh thiếu niên?"</p>
+            <div class="exp-step-title">3. Tại sao chọn A?</div>
+            <p>Dẫn chứng câu 1 & 2 bài đọc: "...especially teenagers, because their bodies are still growing. When we choose the right food, we give our body the energy it needs..." -> Chọn A.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>B, C, D là các phát biểu vô lý hoặc không có trong bài đọc.</p>
+            <button class="btn-locate" onclick="locateEvidence('p2-s1')">🖱️ Vị trí dẫn chứng</button>
+          </div>
+        </div>
+
+        <!-- Q53 -->
+        <div class="question-card" id="qcard-53">
+          <div class="question-number">Question 53</div>
+          <div class="question-text">Why is fast food not recommended?</div>
+          <div class="mcq-options" id="opts-53" data-correct="B">
+            <button class="mcq-btn" onclick="checkMCQ('53', 'A', 'B')">A. It has many useful vitamins.</button>
+            <button class="mcq-btn" onclick="checkMCQ('53', 'B', 'B')">B. It contains too much oil, salt, and sugar.</button>
+            <button class="mcq-btn" onclick="checkMCQ('53', 'C', 'B')">C. It helps students focus better.</button>
+            <button class="mcq-btn" onclick="checkMCQ('53', 'D', 'B')">D. It is more expensive.</button>
+          </div>
+          <div class="explanation-box" id="exp-53">
+            <div class="exp-step-title">1. Phân tích 4 đáp án:</div>
+            <p>A. Nó có nhiều vitamin hữu ích.</p>
+            <p>B. Nó chứa quá nhiều dầu mỡ, muối và đường (It contains too much oil, salt, and sugar).</p>
+            <p>C. Nó giúp học sinh tập trung tốt hơn.</p>
+            <p>D. Nó đắt hơn.</p>
+            <div class="exp-step-title">2. Dịch nghĩa câu hỏi:</div>
+            <p>"Tại sao thức ăn nhanh lại không được khuyến khích ăn thường xuyên?"</p>
+            <div class="exp-step-title">3. Tại sao chọn B?</div>
+            <p>Dẫn chứng đoạn 2: "However, fast food usually contains too much oil, salt, and sugar. Eating it too often can cause weight gain, tiredness..." -> Chọn B.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>A và C sai kiến thức. D không được tác giả đề cập trong văn bản.</p>
+            <button class="btn-locate" onclick="locateEvidence('p2-s7')">🖱️ Vị trí dẫn chứng</button>
+          </div>
+        </div>
+
+        <!-- Q54 -->
+        <div class="question-card" id="qcard-54">
+          <div class="question-number">Question 54</div>
+          <div class="question-text">Why should students drink enough water?</div>
+          <div class="mcq-options" id="opts-54" data-correct="B">
+            <button class="mcq-btn" onclick="checkMCQ('54', 'A', 'B')">A. It makes meals taste better.</button>
+            <button class="mcq-btn" onclick="checkMCQ('54', 'B', 'B')">B. It helps the body work well and stay alert.</button>
+            <button class="mcq-btn" onclick="checkMCQ('54', 'C', 'B')">C. It is the only drink they should choose.</button>
+            <button class="mcq-btn" onclick="checkMCQ('54', 'D', 'B')">D. It can replace all daily meals.</button>
+          </div>
+          <div class="explanation-box" id="exp-54">
+            <div class="exp-step-title">1. Phân tích 4 đáp án:</div>
+            <p>A. Giúp các bữa ăn ngon miệng hơn.</p>
+            <p>B. Giúp cơ thể hoạt động tốt và luôn tỉnh táo (helps the body work well and stay alert).</p>
+            <p>C. Là thức uống duy nhất các em nên chọn.</p>
+            <p>D. Có thể thay thế tất cả bữa ăn hàng ngày.</p>
+            <div class="exp-step-title">2. Dịch nghĩa câu hỏi:</div>
+            <p>"Tại sao học sinh nên uống đủ nước?"</p>
+            <div class="exp-step-title">3. Tại sao chọn B?</div>
+            <p>Dẫn chứng đoạn 2: "Water helps the body work properly, keeps our skin healthy, and helps us stay awake at school" (stay awake = stay alert) -> Chọn B.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>A, C, D không đúng chức năng sinh học của nước được nêu trong bài.</p>
+            <button class="btn-locate" onclick="locateEvidence('p2-s11')">🖱️ Vị trí dẫn chứng</button>
+          </div>
+        </div>
+
+        <!-- Q55 -->
+        <div class="question-card" id="qcard-55">
+          <div class="question-number">Question 55</div>
+          <div class="question-text">What should a balanced meal include?</div>
+          <div class="mcq-options" id="opts-55" data-correct="C">
+            <button class="mcq-btn" onclick="checkMCQ('55', 'A', 'C')">A. Only vegetables and fruit.</button>
+            <button class="mcq-btn" onclick="checkMCQ('55', 'B', 'C')">B. Only rice or noodles.</button>
+            <button class="mcq-btn" onclick="checkMCQ('55', 'C', 'C')">C. Carbs, protein, vegetables, and fruit.</button>
+            <button class="mcq-btn" onclick="checkMCQ('55', 'D', 'C')">D. Snacks and soft drinks.</button>
+          </div>
+          <div class="explanation-box" id="exp-55">
+            <div class="exp-step-title">1. Phân tích 4 đáp án:</div>
+            <p>A. Chỉ có rau và trái cây.</p>
+            <p>B. Chỉ có cơm hoặc mì.</p>
+            <p>C. Tinh bột (carbs), chất đạm (protein), rau củ và trái cây (Carbs, protein, vegetables, and fruit).</p>
+            <p>D. Đồ ăn vặt và nước ngọt.</p>
+            <div class="exp-step-title">2. Dịch nghĩa câu hỏi:</div>
+            <p>"Một bữa ăn cân bằng nên bao gồm những thành phần nào?"</p>
+            <div class="exp-step-title">3. Tại sao chọn C?</div>
+            <p>Dẫn chứng đoạn 3: "A balanced meal includes carbohydrates, protein, vegetables, and some fruit for dessert" -> Chọn C.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>A và B quá phiến diện (từ "Only"). D chứa các đồ ăn không tốt cho sức khỏe.</p>
+            <button class="btn-locate" onclick="locateEvidence('p2-s14')">🖱️ Vị trí dẫn chứng</button>
+          </div>
+        </div>
+
+        <!-- Q56 -->
+        <div class="question-card" id="qcard-56">
+          <div class="question-number">Question 56</div>
+          <div class="question-text">Which habit is good for health?</div>
+          <div class="mcq-options" id="opts-56" data-correct="B">
+            <button class="mcq-btn" onclick="checkMCQ('56', 'A', 'B')">A. Skipping breakfast.</button>
+            <button class="mcq-btn" onclick="checkMCQ('56', 'B', 'B')">B. Eating slowly and choosing fresh food.</button>
+            <button class="mcq-btn" onclick="checkMCQ('56', 'C', 'B')">C. Eating fast food every day.</button>
+            <button class="mcq-btn" onclick="checkMCQ('56', 'D', 'B')">D. Drinking only soft drinks.</button>
+          </div>
+          <div class="explanation-box" id="exp-56">
+            <div class="exp-step-title">1. Phân tích 4 thói quen:</div>
+            <p>A. Bỏ bữa sáng (thói quen xấu).</p>
+            <p>B. Ăn chậm và lựa chọn thực phẩm tươi sống (Eating slowly and choosing fresh food).</p>
+            <p>C. Ăn thức ăn nhanh mỗi ngày (thói quen xấu).</p>
+            <p>D. Chỉ uống nước ngọt có ga (thói quen xấu).</p>
+            <div class="exp-step-title">2. Dịch nghĩa câu hỏi:</div>
+            <p>"Thói quen nào dưới đây tốt cho sức khỏe?"</p>
+            <div class="exp-step-title">3. Tại sao chọn B?</div>
+            <p>Dẫn chứng đoạn 3: "Eating slowly, not skipping breakfast, and choosing fresh food instead of processed snacks are also good habits" -> Chọn B.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>A, C, D đều là các thói quen gây hại cho cơ thể.</p>
+            <button class="btn-locate" onclick="locateEvidence('p2-s15')">🖱️ Vị trí dẫn chứng</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CÂU HỎI BÀI 3 (TAB 3) -->
+      <div id="exerciseTab3" class="exercise-tab-content" style="display:none;">
+        <h3 style="color:var(--primary-purple); margin-bottom:15px;">VISUAL SIGNS & NOTICES (QUESTIONS 57 - 60)</h3>
+
+        <!-- Q57 -->
+        <div class="question-card" id="qcard-57">
+          <div class="question-number">Question 57 (Notice Comprehension)</div>
+          <div class="question-text">What does the notice say? (Crossed burger and drink cup)</div>
+          <div class="mcq-options" id="opts-57" data-correct="B">
+            <button class="mcq-btn" onclick="checkMCQ('57', 'A', 'B')">A. You can bring food into this area.</button>
+            <button class="mcq-btn" onclick="checkMCQ('57', 'B', 'B')">B. You mustn't bring food into this area.</button>
+            <button class="mcq-btn" onclick="checkMCQ('57', 'C', 'B')">C. You should eat before joining this area</button>
+            <button class="mcq-btn" onclick="checkMCQ('57', 'D', 'B')">D. Food is allowed in this area.</button>
+          </div>
+          <div class="explanation-box" id="exp-57">
+            <div class="exp-step-title">1. Phân tích 4 đáp án:</div>
+            <p>A. Bạn có thể mang đồ ăn vào khu vực này.</p>
+            <p>B. Bạn không được phép mang đồ ăn vào khu vực này (You mustn't bring food into this area).</p>
+            <p>C. Bạn nên ăn trước khi vào khu vực này.</p>
+            <p>D. Đồ ăn được cho phép ở đây.</p>
+            <div class="exp-step-title">2. Dịch nghĩa biển báo:</div>
+            <p>Biển gạch chéo đỏ lên hình bánh mì và ly nước = CẤM MANG ĐỒ ĂN THỨC UỐNG.</p>
+            <div class="exp-step-title">3. Tại sao chọn B?</div>
+            <p>Động từ khuyết thiếu mang tính cấm đoán "mustn't" diễn đạt chuẩn xác lệnh cấm của biển báo -> Chọn B.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>A và D cho phép đồ ăn (ngược nghĩa). C suy đoán không có cơ sở.</p>
+          </div>
+        </div>
+
+        <!-- Q58 -->
+        <div class="question-card" id="qcard-58">
+          <div class="question-number">Question 58 (Notice Comprehension)</div>
+          <div class="question-text">What does the notice say? ("HELP US CONSERVE WATER / AVOID EXCESSIVE USE")</div>
+          <div class="mcq-options" id="opts-58" data-correct="A">
+            <button class="mcq-btn" onclick="checkMCQ('58', 'A', 'A')">A. You should save water and avoid using too much.</button>
+            <button class="mcq-btn" onclick="checkMCQ('58', 'B', 'A')">B. You are allowed to use as much water as you want.</button>
+            <button class="mcq-btn" onclick="checkMCQ('58', 'C', 'A')">C. This is a drinking water station.</button>
+            <button class="mcq-btn" onclick="checkMCQ('58', 'D', 'A')">D. You must not wash your hands here.</button>
+          </div>
+          <div class="explanation-box" id="exp-58">
+            <div class="exp-step-title">1. Phân tích 4 đáp án:</div>
+            <p>A. Bạn nên tiết kiệm nước và tránh sử dụng quá nhiều (You should save water and avoid using too much).</p>
+            <p>B. Bạn được phép dùng bao nhiêu nước tùy thích.</p>
+            <p>C. Đây là trạm nước uống.</p>
+            <p>D. Bạn không được rửa tay ở đây.</p>
+            <div class="exp-step-title">2. Dịch nghĩa thông báo:</div>
+            <p>"HÃY GIÚP CHÚNG TÔI TIẾT KIỆM NƯỚC - TRÁNH SỬ DỤNG QUÁ MỨC"</p>
+            <div class="exp-step-title">3. Tại sao chọn A?</div>
+            <p>"Conserve water" = save water (tiết kiệm nước), "avoid excessive use" = avoid using too much (tránh dùng quá nhiều) -> Chọn A.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>B nói dùng thoải mái (sai). C nhầm thành vòi nước uống. D nhầm thành cấm rửa tay.</p>
+          </div>
+        </div>
+
+        <!-- Q59 -->
+        <div class="question-card" id="qcard-59">
+          <div class="question-number">Question 59 (Notice Comprehension)</div>
+          <div class="question-text">What does the notice say? ("VOLUNTEER CHECK-IN POINT")</div>
+          <div class="mcq-options" id="opts-59" data-correct="B">
+            <button class="mcq-btn" onclick="checkMCQ('59', 'A', 'B')">A. Area for people to rest.</button>
+            <button class="mcq-btn" onclick="checkMCQ('59', 'B', 'B')">B. Place to check in for volunteers.</button>
+            <button class="mcq-btn" onclick="checkMCQ('59', 'C', 'B')">C. You must do volunteer work when you join this area.</button>
+            <button class="mcq-btn" onclick="checkMCQ('59', 'D', 'B')">D. Volunteers can pick up litter and plastic bottle in this area.</button>
+          </div>
+          <div class="explanation-box" id="exp-59">
+            <div class="exp-step-title">1. Phân tích 4 đáp án:</div>
+            <p>A. Khu vực để mọi người nghỉ ngơi.</p>
+            <p>B. Địa điểm để tình nguyện viên báo danh / điểm danh (Place to check in for volunteers).</p>
+            <p>C. Bạn phải làm việc tình nguyện khi vào khu vực này.</p>
+            <p>D. Tình nguyện viên có thể nhặt rác và chai nhựa ở đây.</p>
+            <div class="exp-step-title">2. Dịch nghĩa biển báo:</div>
+            <p>"ĐIỂM ĐĂNG KÝ / BÁO DANH DÀNH CHO TÌNH NGUYỆN VIÊN"</p>
+            <div class="exp-step-title">3. Tại sao chọn B?</div>
+            <p>"Check-in point" = địa điểm làm thủ tục báo danh, "volunteer" = tình nguyện viên -> "Place to check in for volunteers" -> Chọn B.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>A (chỗ nghỉ ngơi), C (bắt buộc làm việc), D (chỗ nhặt rác) sai chức năng của điểm check-in báo danh.</p>
+          </div>
+        </div>
+
+        <!-- Q60 -->
+        <div class="question-card" id="qcard-60">
+          <div class="question-number">Question 60 (Notice Comprehension)</div>
+          <div class="question-text">What does the notice say? ("NO FLASH PHOTOGRAPHY")</div>
+          <div class="mcq-options" id="opts-60" data-correct="B">
+            <button class="mcq-btn" onclick="checkMCQ('60', 'A', 'B')">A. Photos are allowed with flash.</button>
+            <button class="mcq-btn" onclick="checkMCQ('60', 'B', 'B')">B. No flash when taking photos.</button>
+            <button class="mcq-btn" onclick="checkMCQ('60', 'C', 'B')">C. Photography is completely banned.</button>
+            <button class="mcq-btn" onclick="checkMCQ('60', 'D', 'B')">D. Video recording only.</button>
+          </div>
+          <div class="explanation-box" id="exp-60">
+            <div class="exp-step-title">1. Phân tích 4 đáp án:</div>
+            <p>A. Cho phép chụp ảnh có bật đèn flash.</p>
+            <p>B. Không sử dụng đèn flash khi chụp ảnh (No flash when taking photos).</p>
+            <p>C. Hoàn toàn cấm chụp ảnh dưới mọi hình thức.</p>
+            <p>D. Chỉ được quay video.</p>
+            <div class="exp-step-title">2. Dịch nghĩa biển báo:</div>
+            <p>"CẤM CHỤP ẢNH BẬT ĐÈN FLASH"</p>
+            <div class="exp-step-title">3. Tại sao chọn B?</div>
+            <p>Biển chỉ cấm phần tia chớp đèn flash ("No flash"), vẫn cho phép chụp ảnh không flash -> "No flash when taking photos" -> Chọn B.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>A cho phép bật flash (sai). C cấm hoàn toàn chụp ảnh (sai vì chỉ cấm flash). D không liên quan.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Bar Submit -->
+      <div class="action-bar">
+        <button class="btn-submit-test" onclick="submitTest()">🏆 NỘP BÀI THI</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Score Modal -->
+  <div class="modal-overlay" id="scoreModal">
+    <div class="modal-card">
+      <h2 style="color: var(--primary-purple); font-size: 1.8rem;">🎉 KẾT QUẢ BÀI THI 🎉</h2>
+      <div class="modal-score" id="scoreValue">0 / 14</div>
+      <div class="modal-badge" id="scoreBadge">THIÊN TÀI IELTS 9.0!</div>
+      <p id="scoreComment" style="color: #555; line-height: 1.5; font-weight: 700;">Em làm bài rất tuyệt vời!</p>
+      <button class="btn-submit-test" style="margin-top: 20px; font-size: 0.95rem; padding: 10px 25px;" onclick="closeModal()">ĐÓNG & XEM LẠI BÀI</button>
+    </div>
+  </div>
+
+  <script>
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playCorrectSound() {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(659.25, audioCtx.currentTime + 0.12);
+      osc.frequency.exponentialRampToValueAtTime(783.99, audioCtx.currentTime + 0.25);
+      gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.35);
+    }
+
+    function playWrongSound() {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(130.81, audioCtx.currentTime + 0.25);
+      gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.3);
+    }
+
+    let totalQuestions = 14;
+    let userAnswers = {};
+    let timerSeconds = 20 * 60;
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    function toggleTimer() {
+      const btn = document.getElementById('btnTimerControl');
+      if (!isTimerRunning) {
+        isTimerRunning = true;
+        btn.innerText = "TẠM DỪNG";
+        btn.style.background = "#ff9800";
+        timerInterval = setInterval(updateTimer, 1000);
+      } else {
+        isTimerRunning = false;
+        btn.innerText = "TIẾP TỤC";
+        btn.style.background = "#4caf50";
+        clearInterval(timerInterval);
+      }
+    }
+
+    function updateTimer() {
+      if (timerSeconds <= 0) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        document.getElementById('timerDisplay').innerText = "00:00";
+        alert("⏰ Đã hết giờ làm bài, vui lòng nộp bài nhé!");
+        disableInputs();
+        submitTest();
+        return;
+      }
+      timerSeconds--;
+      let m = Math.floor(timerSeconds / 60);
+      let s = timerSeconds % 60;
+      document.getElementById('timerDisplay').innerText = 
+        `${m < 10 ? '0' + m : m}:${s < 10 ? '0' + s : s}`;
+    }
+
+    function disableInputs() {
+      document.querySelectorAll('input, select, button.mcq-btn').forEach(el => {
+        el.disabled = true;
+      });
+    }
+
+    // CHUYỂN TAB ĐỘC LẬP TỪNG BÀI (Chỉ hiện đúng bài đọc & câu hỏi thuộc riêng Tab đó)
+    function switchTab(tabIndex) {
+      document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx + 1 === tabIndex);
+      });
+
+      document.querySelectorAll('.passage-content').forEach((p, idx) => {
+        p.style.display = (idx + 1 === tabIndex) ? 'block' : 'none';
+      });
+
+      document.querySelectorAll('.exercise-tab-content').forEach((ex, idx) => {
+        ex.style.display = (idx + 1 === tabIndex) ? 'block' : 'none';
+      });
+
+      document.getElementById('passagePane').scrollTop = 0;
+      document.getElementById('exercisePane').scrollTop = 0;
+    }
+
+    function toggleTranslation(id) {
+      const el = document.getElementById(id);
+      el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function updateProgress() {
+      let count = Object.keys(userAnswers).length;
+      let pct = (count / totalQuestions) * 100;
+      document.getElementById('progressBarFill').style.width = pct + '%';
+    }
+
+    function checkMCQ(qKey, chosenOptKey, correctOptKey) {
+      const container = document.getElementById(`opts-${qKey}`);
+      const btns = container.querySelectorAll('.mcq-btn');
+      const exp = document.getElementById(`exp-${qKey}`);
+
+      btns.forEach(btn => btn.disabled = true);
+      exp.style.display = 'block';
+
+      btns.forEach(btn => {
+        let optText = btn.innerText.trim();
+        let isChosen = optText.startsWith(chosenOptKey);
+        let isCorrect = optText.startsWith(correctOptKey);
+
+        if (isChosen) {
+          if (chosenOptKey === correctOptKey) {
+            btn.classList.add('correct');
+            playCorrectSound();
+            userAnswers[qKey] = true;
+            launchConfetti();
+          } else {
+            btn.classList.add('wrong');
+            playWrongSound();
+            userAnswers[qKey] = false;
+          }
+        }
+        if (isCorrect && chosenOptKey !== correctOptKey) {
+          btn.classList.add('correct');
+        }
+      });
+      updateProgress();
+    }
+
+    function locateEvidence(sentenceId) {
+      if (sentenceId.startsWith('p1')) switchTab(1);
+      else if (sentenceId.startsWith('p2')) switchTab(2);
+      else if (sentenceId.startsWith('p3')) switchTab(3);
+
+      document.querySelectorAll('.sentence').forEach(s => s.classList.remove('sentence-target'));
+      const target = document.getElementById(sentenceId);
+      if (target) {
+        target.classList.add('sentence-target');
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    document.addEventListener('mouseup', function() {
+      const selection = window.getSelection();
+      if (!selection.isCollapsed && selection.toString().trim().length > 0) {
+        const range = selection.getRangeAt(0);
+        const span = document.createElement('span');
+        span.className = 'custom-highlight';
+        try {
+          range.surroundContents(span);
+        } catch (e) {}
+      }
+    });
+
+    function shuffleOptionsOnLoad() {
+      document.querySelectorAll('.mcq-options').forEach(container => {
+        const buttons = Array.from(container.children);
+        for (let i = buttons.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [buttons[i], buttons[j]] = [buttons[j], buttons[i]];
+        }
+        buttons.forEach(btn => container.appendChild(btn));
+      });
+    }
+
+    function submitTest() {
+      let score = 0;
+      for (let k in userAnswers) {
+        if (userAnswers[k] === true) score++;
+      }
+
+      document.getElementById('scoreValue').innerText = `${score} / ${totalQuestions}`;
+      const badge = document.getElementById('scoreBadge');
+      const comment = document.getElementById('scoreComment');
+
+      let pct = (score / totalQuestions) * 100;
+      if (pct === 100) {
+        badge.innerText = "🏆 THIÊN TÀI IELTS 9.0!";
+        comment.innerText = "Xuất sắc tuyệt đối! Em đã làm đúng 100% toàn bộ bài thi!";
+      } else if (pct >= 70) {
+        badge.innerText = "🌟 LÀM TỐT LẮM!";
+        comment.innerText = "Kỹ năng đọc hiểu rất ấn tượng! Đọc lại giải thích 4 bước để đạt điểm tuyệt đối nhé!";
+      } else if (pct >= 50) {
+        badge.innerText = "👍 KHÁ TỐT!";
+        comment.innerText = "Em đã làm tương đối tốt. Hãy đọc kỹ lại phần giải thích để cải thiện các câu làm sai!";
+      } else {
+        badge.innerText = "💪 CỐ LÊN NHÉ!";
+        comment.innerText = "Đừng nản lòng! Đọc kỹ các câu dịch và từ vựng mở rộng để sẵn sàng cho bài học tiếp theo!";
+      }
+
+      document.getElementById('scoreModal').style.display = 'flex';
+      launchConfetti();
+    }
+
+    function closeModal() {
+      document.getElementById('scoreModal').style.display = 'none';
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      let pieces = [];
+      const colors = ['#ff80ab', '#8854c0', '#00D26A', '#FDCB6E', '#00C9A7'];
+      
+      for (let i = 0; i < 70; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speed: Math.random() * 4 + 2,
+          rotation: Math.random() * 360,
+          rotSpeed: Math.random() * 6 - 3
+        });
+      }
+
+      let animationFrame;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speed;
+          p.rotation += p.rotSpeed;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          ctx.restore();
+        });
+        pieces = pieces.filter(p => p.y < canvas.height);
+        if (pieces.length > 0) {
+          animationFrame = requestAnimationFrame(animate);
+        } else {
+          cancelAnimationFrame(animationFrame);
+        }
+      }
+      animate();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      shuffleOptionsOnLoad();
+    });
+  </script>
+</body>
+</html>
